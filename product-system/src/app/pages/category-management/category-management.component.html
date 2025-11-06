@@ -1,0 +1,39 @@
+<div class="category-container">
+    <h1>Category Management</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submitForm()" class="category-form">
+        <input type="text" formControlName="name" placeholder="Category Name" [class.error-border]="form.get('name')?.invalid && form.get('name')?.touched" />
+        <button type="submit">
+            {{ editingId ? 'Update Category' : 'Add Category' }}
+        </button>
+        <button *ngIf="editingId" type="button" class="cancel-btn" (click)="cancelEdit()">
+            Cancel
+        </button>
+    </form>
+
+    <div *ngIf="loading" class="loading">Loading categories...</div>
+
+    <table *ngIf="!loading" class="category-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Category Name</th>
+                <th>Unique ID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cat of categories; index as i">
+                <td>{{ i + 1 }}</td>
+                <td>{{ cat.name }}</td>
+                <td>{{ cat.uniqueId }}</td>
+                <td>
+                    <button class="edit-btn" (click)="editCategory(cat)">Edit</button>
+                    <button class="delete-btn" (click)="deleteCategory(cat.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p *ngIf="!loading && categories.length === 0" class="no-data">No categories found.</p>
+</div>

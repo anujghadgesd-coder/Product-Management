@@ -1,0 +1,13 @@
+<div class="auth-container">
+    <h2>Login</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <input type="email" placeholder="Email" formControlName="email" />
+        <input type="password" placeholder="Password" formControlName="password" />
+        <button type="submit" [disabled]="loading">Login</button>
+        <p class="error" *ngIf="error">{{ error }}</p>
+    </form>
+    <p>
+        Don't have an account?
+        <a routerLink="/signup">Signup</a>
+    </p>
+</div>

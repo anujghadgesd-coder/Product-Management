@@ -1,0 +1,74 @@
+<div class="products-container">
+  <div class="top-container">
+    <h1>Products Management</h1>
+    <div class="actions">
+      <button (click)="openAdd()">+ Add Product</button>
+      <button (click)="exportReport()">Export Report</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input
+      type="text"
+      placeholder="Search..."
+      [(ngModel)]="search"
+      (input)="loadProducts()"
+    />
+    <select [(ngModel)]="sort" (change)="loadProducts()">
+      <option value="asc">Price: Low → High</option>
+      <option value="desc">Price: High → Low</option>
+    </select>
+  </div>
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th (click)="toggleSort()">Price ⬍</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>
+          <img
+            [src]="'http://localhost:8080/uploads/' + p.image"
+            (error)="onImageError($event)"
+            width="50"
+            height="50"
+            alt="Product Image"
+          />
+        </td>
+
+        <td>{{ p.name }}</td>
+        <td>{{ p.category?.name }}</td>
+        <td>{{ p.price | currency : "INR" }}</td>
+        <td>
+          <button class="edit-btn" (click)="editProduct(p.id)">Edit</button>
+          <button class="delete-btn" (click)="deleteProduct(p.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="products.length > 0"  class="pagination">
+    <button [disabled]="page === 1" (click)="page = page - 1; loadProducts()">
+      Prev
+    </button>
+    <span>Page {{ page }} / {{ totalPages }}</span>
+    <button
+      [disabled]="page === totalPages"
+      (click)="page = page + 1; loadProducts()"
+    >
+      Next
+    </button>
+  </div>
+
+  <p *ngIf="products.length === 0" class="no-data">
+    No Products found.
+  </p>
+</div>

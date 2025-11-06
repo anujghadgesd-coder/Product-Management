@@ -1,0 +1,88 @@
+<div class="add-product-container">
+  <h1>Add Products</h1>
+
+  <!-- Mode Switch -->
+  <div class="mode-switch">
+    <label>
+      <input type="radio" name="mode" value="form" [checked]="mode === 'form'" (change)="setMode('form')" />
+      Single Product Form
+    </label>
+    <label *ngIf="!isEditMode">
+      <input type="radio" name="mode" value="excel" [checked]="mode === 'excel'" (change)="setMode('excel')" />
+      Bulk Upload (Excel)
+    </label>
+  </div>
+
+  <!-- 🔹 Form Mode -->
+  <div *ngIf="mode === 'form'" class="form-section">
+    <form [formGroup]="form" (ngSubmit)="submitForm()">
+      <div class="form-group">
+        <label>Product Name</label>
+        <input formControlName="name" type="text" placeholder="Enter product name" />
+      </div>
+
+      <div class="form-group">
+        <label>Price</label>
+        <input formControlName="price" type="number" placeholder="Enter price" />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select formControlName="categoryId">
+          <option value="">Select Category</option>
+          <option *ngFor="let cat of categories" [value]="cat.id || cat.uniqueId">
+            {{ cat.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Image</label>
+        <input type="file" (change)="onImageSelect($event)" accept="image/*" />
+        <div *ngIf="imagePreview" class="image-preview">
+          <img [src]="imagePreview" alt="preview" />
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Saving...' : 'Save Product' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- 🔹 Excel Mode -->
+  <div *ngIf="mode === 'excel'" class="excel-section">
+    <div class="upload-box">
+      <label>Upload Excel File (.xlsx)</label>
+      <input type="file" (change)="onExcelSelect($event)" accept=".xlsx" />
+    </div>
+
+    <button *ngIf="excelData.length > 0" (click)="uploadExcelToServer()" [disabled]="loading">
+      {{ loading ? 'Uploading...' : 'Upload to Database' }}
+    </button>
+    <div style="overflow-y: auto; max-height: 300px;">
+      <table *ngIf="excelData.length > 0" class="excel-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of excelData; index as i">
+            <td>{{ i + 1 }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.price }}</td>
+            <td>{{ row.category }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+</div>

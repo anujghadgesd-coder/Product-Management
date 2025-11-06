@@ -1,0 +1,29 @@
+<div class="layout-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>ProductGrid</h3>
+    <nav>
+      <a
+        routerLink="/management/category-management"
+        routerLinkActive="active-link"
+        >Categories</a
+      >
+      <a
+        routerLink="/management/product-management"
+        routerLinkActive="active-link"
+        >Products</a
+      >
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <!-- Page body -->
+    <section class="page-body">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>
